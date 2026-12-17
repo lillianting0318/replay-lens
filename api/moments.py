@@ -100,36 +100,44 @@ def _is(e, source):
     return e["type"] == INCREMENTAL and e["data"].get("source") == source
 
 
-def detect_moments(events):
-    if not events:
-        return []
-    start = events[0]["timestamp"]
+def scan(events):
+    """One pass over the events: rebuild enough of the DOM to name things, collect the signals.
+    Shared by detect_moments() and build_digest()."""
     dom = DomIndex()
-    clicks, errors, interactions, responses = [], [], [], []
-
-    # One pass: rebuild enough of the DOM to name things, and collect the signals.
+    sig = {"clicks": [], "errors": [], "interactions": [], "responses": [], "steps": []}
     for i, e in enumerate(events):
         t, d = e["type"], e.get("data", {})
         if t == FULL_SNAPSHOT:
             dom = DomIndex()
             dom.add_tree(d["node"])
-            responses.append(i)
+            sig["responses"].append(i)
         elif t in (META, CUSTOM):
-            responses.append(i)
+            sig["responses"].append(i)
+            if t == CUSTOM and d.get("tag") == "step":
+                sig["steps"].append({"i": i, "ts": e["timestamp"], "step": d.get("payload", {}).get("step", "?")})
         elif _is(e, SRC_MUTATION):
             dom.apply_mutation(d)
-            responses.append(i)
+            sig["responses"].append(i)
         elif _is(e, SRC_INPUT):
-            responses.append(i)
+            sig["responses"].append(i)
         elif t == PLUGIN and d.get("payload", {}).get("level") == "error":
-            errors.append(i)
+            sig["errors"].append(i)
         if _is(e, SRC_MOUSE_INTERACTION) and d.get("type") == CLICK:
             target = dom.clickable_ancestor(d.get("id"))
-            clicks.append({"i": i, "ts": e["timestamp"], "x": d.get("x", 0), "y": d.get("y", 0),
-                           "id": d.get("id"), "tag": dom.tag(d.get("id")), "clickable": target,
-                           "label": dom.describe(target if target is not None else d.get("id"))})
+            sig["clicks"].append({"i": i, "ts": e["timestamp"], "x": d.get("x", 0), "y": d.get("y", 0),
+                                  "id": d.get("id"), "tag": dom.tag(d.get("id")), "clickable": target,
+                                  "label": dom.describe(target if target is not None else d.get("id"))})
         if t == INCREMENTAL and d.get("source") in INTERACTION_SOURCES:
-            interactions.append(i)
+            sig["interactions"].append(i)
+    return sig
+
+
+def detect_moments(events):
+    if not events:
+        return []
+    start = events[0]["timestamp"]
+    sig = scan(events)
+    clicks, errors, interactions, responses = sig["clicks"], sig["errors"], sig["interactions"], sig["responses"]
 
     moments = []
 
@@ -202,3 +210,31 @@ def detect_moments(events):
             add("idle", events[a]["timestamp"], f"Idle for {gap // 1000} s", [a, b], duration_ms=gap)
 
     return sorted(moments, key=lambda m: m["ts"])
+
+
+def build_digest(events, max_items=200):
+    """A compact, numbered timeline for the LLM: steps, clicks, and detected moments.
+
+    Each item has an id, an offset in ms, a kind, and a short text. The LLM must cite
+    offsets from this list, and the validator checks its claims against it.
+    """
+    if not events:
+        return []
+    start = events[0]["timestamp"]
+    sig = scan(events)
+    items = [{"offset_ms": s["ts"] - start, "kind": "step", "text": f"Moved to step '{s['step']}'",
+              "evidence_event_ids": [s["i"]]} for s in sig["steps"]]
+    items += [{"offset_ms": c["ts"] - start, "kind": "click", "text": f"Clicked {c['label']}",
+               "evidence_event_ids": [c["i"]]} for c in sig["clicks"]]
+    items += [{"offset_ms": m["offset_ms"], "kind": m["type"], "text": m["label"],
+               "evidence_event_ids": m["evidence_event_ids"],
+               **({"duration_ms": m["duration_ms"]} if "duration_ms" in m else {})}
+              for m in detect_moments(events)]
+    items.sort(key=lambda x: (x["offset_ms"], x["kind"]))
+    if len(items) > max_items:  # keep every moment and step; thin out plain clicks
+        keep = [x for x in items if x["kind"] != "click"]
+        clicks = [x for x in items if x["kind"] == "click"]
+        items = sorted(keep + clicks[: max(0, max_items - len(keep))], key=lambda x: x["offset_ms"])
+    for n, x in enumerate(items, 1):
+        x["id"] = n
+    return items

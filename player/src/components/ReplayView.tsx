@@ -8,6 +8,7 @@ import { extractMarkers, type Marker } from '../lib/markers';
 import { fmtDuration } from '../lib/format';
 import { Timeline } from './Timeline';
 import { MomentsPanel } from './MomentsPanel';
+import { SummaryPanel } from './SummaryPanel';
 
 export type LoadStrategy = 'prefetch' | 'all';
 
@@ -171,6 +172,7 @@ export function ReplayView({ manifest, strategy, moments, onFirstFrame }: Props)
             moments={moments}
             onSeek={seek}
           />
+          <SummaryPanel sessionId={id} onSeek={seek} />
           <MomentsPanel moments={moments} current={current} onSeek={seek} />
         </>
       )}

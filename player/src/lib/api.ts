@@ -56,3 +56,27 @@ export const getManifest = (id: string) => getJSON<Manifest>(`/sessions/${id}/ma
 export const getChunk = (id: string, seq: number) =>
   getJSON<eventWithTime[]>(`/sessions/${id}/chunks/${seq}`);
 export const getMoments = (id: string) => getJSON<Moment[]>(`/sessions/${id}/moments`);
+
+export type SummarySentence = {
+  text: string;
+  ts_ms: number | null;
+  kind: string;
+  verified: boolean;
+  reason: string | null;
+  evidence_item_ids: number[];
+};
+export type Summary = {
+  model: string;
+  generated_at: number;
+  stats: { total: number; verified: number; rejected: number };
+  sentences: SummarySentence[];
+};
+
+export async function getSummary(id: string, refresh = false): Promise<Summary> {
+  const res = await fetch(`${API_URL}/sessions/${id}/summary${refresh ? '?refresh=true' : ''}`);
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({}));
+    throw new Error(body.detail ?? `${res.status} ${res.statusText}`);
+  }
+  return res.json() as Promise<Summary>;
+}

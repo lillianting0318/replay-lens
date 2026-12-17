@@ -8,7 +8,8 @@ from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 
 import storage
-from moments import detect_moments
+from moments import build_digest, detect_moments
+import summarize as summarizer
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 log = logging.getLogger("replaylens")
@@ -108,3 +109,17 @@ def get_moments(session_id: str):
     if events is None:
         raise HTTPException(404, "session not found")
     return detect_moments(events)
+
+@app.get("/sessions/{session_id}/summary")
+def get_summary(session_id: str, refresh: bool = False):
+    _check_id(session_id)
+    events = storage.load_events(session_id)
+    if events is None:
+        raise HTTPException(404, "session not found")
+    digest = build_digest(events)
+    try:
+        return summarizer.summarize(storage.session_dir(session_id), digest, refresh=refresh)
+    except RuntimeError as e:  # no API key
+        raise HTTPException(503, str(e))
+    except Exception as e:  # LLM unreachable or returned something unusable
+        raise HTTPException(502, f"summary failed: {e}")
