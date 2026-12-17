@@ -1,0 +1,25 @@
+session,ts_ms,kind,verified,reason,text,human_ok
+13d858ec,4043,dead_click,1,,"At 4043 ms the user performed a dead click on 'Apply', indicating nothing changed.",1
+13d858ec,30684,error,1,,At 30684 ms an error appeared after clicking 'Place order': Error: PaymentService: gateway timeout.,1
+13d858ec,40131,click,1,,At 40131 ms the user clicked 'Place order' again.,1
+13d858ec,40132,step,1,,At 40132 ms the interface moved to step 'done'.,1
+13d858ec,41549,click,1,,At 41549 ms the user clicked 'Start over'.,1
+13d858ec,41550,step,1,,At 41550 ms the app returned to step 'cart'.,1
+6da43867,1075,dead_click,1,,Dead click on 'Continue to shipping Apply $45.00 USB-C' did nothing,1
+6da43867,5279,dead_click,1,,Dead click on 'Apply' did nothing,1
+6da43867,17839,idle,1,,Idle for 14 seconds,1
+6da43867,37703,error,1,,Error after clicking 'Place order': PaymentService gateway timeout,1
+6da43867,47454,step,1,,Moved to step 'cart',1
+2478dd40,3086,rage_click,1,,User performed a rage click on 'Apply'.,1
+2478dd40,10195,dead_click,1,,User dead-clicked 'Continue to shipping Apply $45.00 USB-C ' but nothing changed.,1
+2478dd40,16862,error,1,,An error occurred after clicking 'Place order': Error: PaymentService: gateway timeout.,1
+2478dd40,18855,step,1,,The session moved to step 'done'.,1
+c4ff4f41,2705,idle,1,,User was idle for 39 seconds.,1
+c4ff4f41,46201,rage_click,1,,User performed a rage click: 4 clicks on 'Address' within 1 s.,1
+c4ff4f41,54343,error,1,,An error occurred after clicking 'Place order': Error: PaymentService: gateway timeout.,1
+c4ff4f41,55066,step,1,,User moved to step 'done' after clicking 'Place order' again.,1
+1d539404,2513,rage_click,1,,"The user performed a rage click on 'Apply', generating four rapid clicks.",1
+1d539404,6656,dead_click,1,,A dead click on 'Apply' occurred with no change.,1
+1d539404,8250,idle,1,,The user was idle for 11 seconds.,1
+1d539404,53727,error,1,,An error appeared after clicking 'Place order': Error: PaymentService: gateway timeout.,1
+1d539404,54826,step,1,,The session moved to step 'done'.,1
