@@ -1,0 +1,39 @@
+:root { font-family: system-ui, sans-serif; color: #111827; background: #f9fafb; }
+body { margin: 0; }
+main { max-width: 960px; margin: 0 auto; padding: 16px 24px 48px; }
+header { padding: 8px 0 16px; }
+.brand { font-weight: 700; font-size: 20px; color: #4f46e5; text-decoration: none; }
+a { color: #4f46e5; }
+.muted { color: #6b7280; font-size: 14px; }
+.error-box { background: #fef2f2; color: #991b1b; padding: 10px 12px; border-radius: 8px; }
+.warn-box { background: #fffbeb; color: #92400e; padding: 10px 12px; border-radius: 8px; }
+
+table.sessions { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e5e7eb; }
+table.sessions th, table.sessions td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #f3f4f6; font-size: 14px; }
+table.sessions tbody tr { cursor: pointer; }
+table.sessions tbody tr:hover { background: #eef2ff; }
+.has-errors { color: #dc2626; font-weight: 600; }
+.pill { padding: 2px 8px; border-radius: 999px; font-size: 12px; }
+.pill.ok { background: #dcfce7; color: #166534; }
+.pill.warn { background: #fef3c7; color: #92400e; }
+
+.strategy { margin: 12px 0; font-size: 14px; display: flex; gap: 12px; align-items: center; }
+.ttff { background: #eef2ff; color: #3730a3; padding: 2px 8px; border-radius: 6px; }
+
+.stage { position: relative; width: 100%; overflow: hidden; background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; }
+.stage .replayer-wrapper { position: absolute; top: 0; left: 0; }
+.stage iframe { border: 0; pointer-events: none; }
+
+.controls { display: flex; align-items: center; gap: 12px; margin: 10px 0 6px; }
+.controls button { padding: 6px 14px; border: 0; border-radius: 6px; background: #4f46e5; color: #fff; cursor: pointer; }
+.time { font-variant-numeric: tabular-nums; }
+
+.timeline-bar { position: relative; height: 18px; background: #e5e7eb; border-radius: 4px; cursor: pointer; }
+.timeline-loaded { position: absolute; inset: 0 auto 0 0; background: #d1d5db; border-radius: 4px; }
+.timeline-progress { position: absolute; inset: 0 auto 0 0; background: #a5b4fc; border-radius: 4px; }
+.marker { position: absolute; top: 2px; width: 4px; height: 14px; margin-left: -2px; padding: 0; border: 0; border-radius: 2px; cursor: pointer; }
+.marker-click { background: #6b7280; }
+.marker-step { background: #2563eb; height: 18px; top: 0; }
+.marker-error { background: #dc2626; width: 6px; height: 18px; top: 0; }
+.timeline-legend { display: flex; gap: 14px; margin-top: 6px; font-size: 12px; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 2px; }

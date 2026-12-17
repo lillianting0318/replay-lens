@@ -1,0 +1,47 @@
+import type { eventWithTime } from '@rrweb/types';
+
+export const API_URL: string = import.meta.env.VITE_API_URL ?? 'http://localhost:8000';
+
+export type ChunkInfo = {
+  seq: number;
+  events: number;
+  first_ts: number;
+  last_ts: number;
+  bytes: number;
+  has_full_snapshot: boolean;
+  errors: number;
+};
+
+export type Manifest = {
+  session_id: string;
+  started_at: number;
+  ended_at: number;
+  duration_ms: number;
+  event_count: number;
+  error_count: number;
+  bytes: number;
+  missing_seqs: number[];
+  chunks: ChunkInfo[];
+};
+
+export type SessionSummary = {
+  session_id: string;
+  started_at: number;
+  duration_ms: number;
+  event_count: number;
+  error_count: number;
+  bytes: number;
+  chunk_count: number;
+  missing_seqs: number[];
+};
+
+async function getJSON<T>(path: string): Promise<T> {
+  const res = await fetch(`${API_URL}${path}`);
+  if (!res.ok) throw new Error(`${res.status} ${res.statusText} (${path})`);
+  return res.json() as Promise<T>;
+}
+
+export const listSessions = () => getJSON<SessionSummary[]>('/sessions');
+export const getManifest = (id: string) => getJSON<Manifest>(`/sessions/${id}/manifest`);
+export const getChunk = (id: string, seq: number) =>
+  getJSON<eventWithTime[]>(`/sessions/${id}/chunks/${seq}`);

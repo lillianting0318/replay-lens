@@ -10,7 +10,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@rrweb/replay": "^2.4.0",
     "@rrweb/rrweb-plugin-console-replay": "^2.4.0",
+    "@rrweb/types": "^2.4.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "rrweb-player": "^2.4.0"
