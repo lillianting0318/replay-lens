@@ -8,6 +8,7 @@ from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 
 import storage
+from moments import detect_moments
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 log = logging.getLogger("replaylens")
@@ -99,3 +100,11 @@ def get_chunk(session_id: str, seq: int):
     # Send the stored gzip bytes as-is; the browser decompresses them automatically.
     return Response(content=blob, media_type="application/json",
                     headers={"Content-Encoding": "gzip", "Cache-Control": "public, max-age=31536000, immutable"})
+
+@app.get("/sessions/{session_id}/moments")
+def get_moments(session_id: str):
+    _check_id(session_id)
+    events = storage.load_events(session_id)
+    if events is None:
+        raise HTTPException(404, "session not found")
+    return detect_moments(events)

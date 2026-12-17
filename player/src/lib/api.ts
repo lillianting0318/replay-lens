@@ -41,7 +41,18 @@ async function getJSON<T>(path: string): Promise<T> {
   return res.json() as Promise<T>;
 }
 
+export type MomentType = 'rage_click' | 'dead_click' | 'error' | 'idle';
+export type Moment = {
+  type: MomentType;
+  ts: number;
+  offset_ms: number;
+  duration_ms?: number;
+  label: string;
+  evidence_event_ids: number[];
+};
+
 export const listSessions = () => getJSON<SessionSummary[]>('/sessions');
 export const getManifest = (id: string) => getJSON<Manifest>(`/sessions/${id}/manifest`);
 export const getChunk = (id: string, seq: number) =>
   getJSON<eventWithTime[]>(`/sessions/${id}/chunks/${seq}`);
+export const getMoments = (id: string) => getJSON<Moment[]>(`/sessions/${id}/moments`);

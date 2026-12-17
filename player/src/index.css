@@ -37,3 +37,19 @@ table.sessions tbody tr:hover { background: #eef2ff; }
 .marker-error { background: #dc2626; width: 6px; height: 18px; top: 0; }
 .timeline-legend { display: flex; gap: 14px; margin-top: 6px; font-size: 12px; }
 .dot { display: inline-block; width: 8px; height: 8px; border-radius: 2px; }
+
+/* M4: moments */
+.moments-track { position: relative; height: 10px; margin-bottom: 4px; }
+.moment-block { position: absolute; top: 0; height: 10px; min-width: 8px; margin-left: -4px; padding: 0; border: 0; border-radius: 3px; cursor: pointer; }
+.badge-rage_click { background: #f97316; color: #fff; }
+.badge-dead_click { background: #a855f7; color: #fff; }
+.badge-error { background: #dc2626; color: #fff; }
+.badge-idle { background: #94a3b8; color: #fff; opacity: 0.6; margin-left: 0; }
+.moments { margin-top: 16px; }
+.moments h3 { font-size: 15px; margin: 0 0 8px; }
+.moments ul { list-style: none; padding: 0; margin: 0; border: 1px solid #e5e7eb; border-radius: 8px; background: #fff; }
+.moments li + li { border-top: 1px solid #f3f4f6; }
+.moments li.active { background: #eef2ff; }
+.moments li button { display: flex; gap: 10px; align-items: center; width: 100%; padding: 8px 12px; background: none; border: 0; text-align: left; cursor: pointer; font: inherit; font-size: 14px; }
+.badge { padding: 2px 8px; border-radius: 999px; font-size: 12px; white-space: nowrap; }
+.moments .label { color: #374151; }

@@ -118,3 +118,14 @@ def list_sessions() -> list[dict]:
 def read_chunk_gz(session_id: str, seq: int) -> bytes | None:
     path = chunk_path(session_id, seq)
     return path.read_bytes() if path.exists() else None
+
+def load_events(session_id):
+    """All events of a session, chunks in seq order, sorted by timestamp (stable)."""
+    m = load_manifest(session_id)
+    if m is None:
+        return None
+    events = []
+    for c in m["chunks"]:
+        events.extend(json.loads(gzip.decompress(chunk_path(session_id, c["seq"]).read_bytes())))
+    events.sort(key=lambda e: e["timestamp"])
+    return events

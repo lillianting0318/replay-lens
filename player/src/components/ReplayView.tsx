@@ -3,20 +3,22 @@ import { Replayer } from '@rrweb/replay';
 import '@rrweb/replay/dist/style.css';
 import { getReplayConsolePlugin } from '@rrweb/rrweb-plugin-console-replay';
 import type { eventWithTime } from '@rrweb/types';
-import { getChunk, type Manifest } from '../lib/api';
+import { getChunk, type Manifest, type Moment } from '../lib/api';
 import { extractMarkers, type Marker } from '../lib/markers';
 import { fmtDuration } from '../lib/format';
 import { Timeline } from './Timeline';
+import { MomentsPanel } from './MomentsPanel';
 
 export type LoadStrategy = 'prefetch' | 'all';
 
 type Props = {
   manifest: Manifest;
   strategy: LoadStrategy;
+  moments: Moment[];
   onFirstFrame?: (ms: number) => void;
 };
 
-export function ReplayView({ manifest, strategy, onFirstFrame }: Props) {
+export function ReplayView({ manifest, strategy, moments, onFirstFrame }: Props) {
   const stageRef = useRef<HTMLDivElement>(null);
   const replayerRef = useRef<Replayer | null>(null);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
@@ -166,8 +168,10 @@ export function ReplayView({ manifest, strategy, onFirstFrame }: Props) {
             current={current}
             loadedUntil={loadedUntil}
             markers={markers}
+            moments={moments}
             onSeek={seek}
           />
+          <MomentsPanel moments={moments} current={current} onSeek={seek} />
         </>
       )}
     </div>

@@ -1,0 +1,30 @@
+{
+  "13d858ec-0933-45c1-bee6-42876c825d8b": [
+    {"type": "dead_click", "offset_ms": 4000},
+    {"type": "error", "offset_ms": 31000}
+  ],
+  "6da43867-171f-45f4-96b1-6623009346cc": [
+    {"type": "dead_click", "offset_ms": 1000},
+    {"type": "dead_click", "offset_ms": 5000},
+    {"type": "idle", "offset_ms": 18000},
+    {"type": "error", "offset_ms": 38000}
+  ],
+  "2478dd40-c0a5-426d-a82c-38b736c2b194": [
+    {"type": "rage_click", "offset_ms": 3000},
+    {"type": "dead_click", "offset_ms": 10000},
+    {"type": "error", "offset_ms": 17000}
+  ],
+  "c4ff4f41-c384-4f6b-95c3-bacbfa9eea00": [
+    {"type": "idle", "offset_ms": 3000},
+    {"type": "rage_click", "offset_ms": 46000},
+    {"type": "error", "offset_ms": 54000}
+  ],
+  "1d539404-1678-4b1c-a5ba-d31740fb3c82": [
+    {"type": "rage_click", "offset_ms": 3000},
+    {"type": "dead_click", "offset_ms": 7000},
+    {"type": "idle", "offset_ms": 8000},
+    {"type": "dead_click", "offset_ms": 20000},
+    {"type": "idle", "offset_ms": 32000},
+    {"type": "error", "offset_ms": 54000}
+  ]
+}

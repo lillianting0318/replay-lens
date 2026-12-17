@@ -1,4 +1,5 @@
 import type { Marker } from '../lib/markers';
+import type { Moment } from '../lib/api';
 import { fmtDuration } from '../lib/format';
 
 type Props = {
@@ -6,10 +7,11 @@ type Props = {
   current: number;
   loadedUntil: number; // offset up to which chunks are downloaded
   markers: Marker[];
+  moments: Moment[];
   onSeek: (offset: number) => void;
 };
 
-export function Timeline({ duration, current, loadedUntil, markers, onSeek }: Props) {
+export function Timeline({ duration, current, loadedUntil, markers, moments, onSeek }: Props) {
   const pct = (ms: number) => `${Math.min(100, Math.max(0, (ms / duration) * 100))}%`;
 
   function handleBarClick(e: React.MouseEvent<HTMLDivElement>) {
@@ -19,6 +21,17 @@ export function Timeline({ duration, current, loadedUntil, markers, onSeek }: Pr
 
   return (
     <div className="timeline">
+      <div className="moments-track">
+        {moments.map((m, i) => (
+          <button
+            key={i}
+            className={`moment-block badge-${m.type}`}
+            style={{ left: pct(m.offset_ms), width: m.duration_ms ? pct(m.duration_ms) : undefined }}
+            title={`${fmtDuration(m.offset_ms)} · ${m.label}`}
+            onClick={() => onSeek(Math.max(0, m.offset_ms - 500))}
+          />
+        ))}
+      </div>
       <div className="timeline-bar" onClick={handleBarClick}>
         <div className="timeline-loaded" style={{ width: pct(loadedUntil) }} />
         <div className="timeline-progress" style={{ width: pct(current) }} />
